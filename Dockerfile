@@ -25,7 +25,12 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV DATA_DIR=/app/data
 
+# npm, npx, corepack and yarn are not needed to run the app and bring their own
+# vulnerable dependencies (tar, cross-spawn...), so they are removed
 RUN apk add --no-cache su-exec && \
+    rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+      /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-* \
+      /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
     addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs && \
     mkdir -p /app/data && chown nextjs:nodejs /app/data
